@@ -21,7 +21,7 @@ de Javadoc** y una sección **Testing** con las cifras reales medidas sobre el t
 | Iter1 (CFG-01) | CDU16 catálogo | [Iter1 · CDU16: catálogo de parámetros](Iter1-CDU16-catalogo) |
 | Iter2 (CFG-02) | CDU17 seguridad | [Iter2 · CDU17: seguridad y permisos](Iter2-CDU17-seguridad) |
 | Iter3 (CFG-03) | CDU13 agendas | [Iter3 · CDU13: agendas de médicos y técnicos](Iter3-CDU13-agendas) |
-| Iter4 (CFG-04) | CDU06 solicitudes | _pendiente de cerrar_ |
+| Iter4 (CFG-04) | CDU06 solicitudes | [Iter4 · CDU06: solicitudes de prueba](Iter4-CDU06-solicitudes) |
 
 Los diagramas se pueden ver también, con hipervínculo a tamaño completo, en los README de
 `docs/modelo/iter01`, `iter02` e `iter03`.
