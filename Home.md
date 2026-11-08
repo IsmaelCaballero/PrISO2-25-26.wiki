@@ -1,6 +1,25 @@
-Welcome to the PrISO2-25-26 wiki!
+# PrISO2-25-26 — Ingeniería del Software II (UCLM)
 
-Los ficheros:
+Proyecto **PrISO2** (sistema de pedidos de imágenes radiológicas) desarrollado con proceso
+PUD + gestión de configuración por iteraciones (21 iteraciones, CFG-00…CFG-21).
 
-[CONTEXT](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/CONTEXT.md)
-[PROMPTS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PROMPTS.md)
+## Ficheros vivos del repositorio
+
+- [README](https://github.com/IsmaelCaballero/PrISO2-25-26) · [CONTEXT](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/CONTEXT.md) · [PLAN](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PLAN.md) · [STATUS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/STATUS.md) · [DECISIONS (ADRs)](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/DECISIONS.md) · [PROMPTS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PROMPTS.md) · [mapa de configuraciones](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/docs/mapa-configuraciones.md)
+
+## Trabajo por iteración (componentes + diagramas)
+
+Cada página describe qué se construyó en la iteración, módulo a módulo, con los diagramas
+PlantUML correspondientes (las fuentes `.puml` y los `.png` se versionan en
+`docs/modelo/iterXX/` del repositorio, regla D31).
+
+| Iteración | CDU | Página |
+|---|---|---|
+| Iter0 (CFG-00) | — esqueleto | [Iter0 · CFG-00: esqueleto Maven multi-módulo](Iter0-CFG-00-esqueleto) |
+| Iter1 (CFG-01) | CDU16 catálogo | [Iter1 · CDU16: catálogo de parámetros](Iter1-CDU16-catalogo) |
+| Iter2 (CFG-02) | CDU17 seguridad | [Iter2 · CDU17: seguridad y permisos](Iter2-CDU17-seguridad) |
+| Iter3 (CFG-03) | CDU13 agendas | [Iter3 · CDU13: agendas de médicos y técnicos](Iter3-CDU13-agendas) |
+| Iter4 (CFG-04) | CDU06 solicitudes | _pendiente de cerrar_ |
+
+Los diagramas se pueden ver también, con hipervínculo a tamaño completo, en los README de
+`docs/modelo/iter01`, `iter02` e `iter03`.
