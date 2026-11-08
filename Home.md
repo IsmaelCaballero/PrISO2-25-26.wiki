@@ -5,13 +5,15 @@ PUD + gestión de configuración por iteraciones (21 iteraciones, CFG-00…CFG-2
 
 ## Ficheros vivos del repositorio
 
-- [README](https://github.com/IsmaelCaballero/PrISO2-25-26) · [CONTEXT](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/CONTEXT.md) · [PLAN](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PLAN.md) · [STATUS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/STATUS.md) · [DECISIONS (ADRs)](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/DECISIONS.md) · [PROMPTS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PROMPTS.md) · [mapa de configuraciones](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/docs/mapa-configuraciones.md)
+- [README](https://github.com/IsmaelCaballero/PrISO2-25-26) · [CONTEXT](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/CONTEXT.md) · [PLAN](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PLAN.md) · [STATUS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/STATUS.md) · [DECISIONS (ADRs)](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/DECISIONS.md) · [PROMPTS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PROMPTS.md) · [mapa de configuraciones](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/docs/mapa-configuraciones.md) · [**Javadoc** publicado](https://ismaelcaballero.github.io/PrISO2-25-26/)
 
 ## Trabajo por iteración (componentes + diagramas)
 
 Cada página describe qué se construyó en la iteración, módulo a módulo, con los diagramas
 PlantUML correspondientes (las fuentes `.puml` y los `.png` se versionan en
-`docs/modelo/iterXX/` del repositorio, regla D31).
+`docs/modelo/iterXX/` del repositorio, regla D31), una tabla de **clases con enlace a su ficha
+de Javadoc** y una sección **Testing** con las cifras reales medidas sobre el tag `cfg-iterNN`
+(tests, cobertura JaCoCo y puertas vigentes).
 
 | Iteración | CDU | Página |
 |---|---|---|
@@ -23,3 +25,8 @@ PlantUML correspondientes (las fuentes `.puml` y los `.png` se versionan en
 
 Los diagramas se pueden ver también, con hipervínculo a tamaño completo, en los README de
 `docs/modelo/iter01`, `iter02` e `iter03`.
+
+> **Nota sobre los enlaces Javadoc (D32):** apuntan a
+> <https://ismaelcaballero.github.io/PrISO2-25-26/apidocs/…>, que refleja **solo la última
+> compilación de `develop`** (workflow `javadoc.yml`). El estado exacto de cada CFG se ve
+> chequeando su tag `cfg-iterNN` y ejecutando `mvn javadoc:aggregate` localmente.
