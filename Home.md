@@ -30,9 +30,10 @@ de Javadoc** y una sección **Testing** con las cifras reales medidas sobre el t
 | Iter3 (CFG-03) | CDU13 agendas | [Iter3 · CDU13: agendas de médicos y técnicos](Iter3-CDU13-agendas) |
 | Iter4 (CFG-04) | CDU06 solicitudes | [Iter4 · CDU06: solicitudes de prueba](Iter4-CDU06-solicitudes) |
 | Iter5 (CFG-05) | CDU12 citas | [Iter5 · CDU12: gestión de citas](Iter5-CDU12-citas) |
+| Iter6 (CFG-06) | CDU19 integraciones (spike) | [Iter6 · CDU19: integración con sistemas externos](Iter6-CDU19-integracion) |
 
 Los diagramas se pueden ver también, con hipervínculo a tamaño completo, en los README de
-`docs/modelo/iter01`, `iter02`, `iter03`, `iter04` e `iter05`.
+`docs/modelo/iter01`…`iter06`.
 
 > **Nota sobre los enlaces Javadoc (D32):** apuntan a
 > <https://ismaelcaballero.github.io/PrISO2-25-26/apidocs/…>, que refleja **solo la última
