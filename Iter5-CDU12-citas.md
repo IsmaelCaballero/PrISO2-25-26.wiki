@@ -1,9 +1,12 @@
 # Iter5 · CFG-05 — CDU12: Gestionar citas (motor de huecos y ciclo de vida de la cita)
 
 **CDU:** CDU12 (RF12) · **Configuración:** CFG-05 · **Rama:** `feature/iter05-cdu12-citas` ·
-**PR:** [#42](https://github.com/IsmaelCaballero/PrISO2-25-26/pull/42) (en verde, pendiente de fusión de Ismael) ·
-**Tag:** `cfg-iter05` (se aplica sobre el commit de fusión) · **Issue:** #40 · **Sesiones:** 18 a 21 ·
-**Fecha:** 15/11/2026
+**PR:** [#42](https://github.com/IsmaelCaballero/PrISO2-25-26/pull/42) **fusionado por Ismael el 14/11**
+(merge `08a7ed8`, 12 commits de código) + [#43](https://github.com/IsmaelCaballero/PrISO2-25-26/pull/43) de
+**cierre** con la matriz TDOP D33 y los docs, pendiente de fusión ·
+**Tag:** `cfg-iter05` (se aplica sobre la fusión del PR de cierre #43, no sobre `08a7ed8`: la matriz D33 y
+las puertas de docs caen en ese PR) · **Issue:** #40, **cerrada a mano por Ismael el 14/11** ·
+**Sesiones:** 18 a 21 · **Fecha:** 15/11/2026
 
 Un hueco libre de la **agenda de CDU13** se convierte en **cita**: la recepcionista (o el médico)
 consulta los **huecos libres** de un profesional y **agenda** la solicitud de CDU06 sobre uno de ellos,
@@ -77,7 +80,7 @@ con su 409 `TRANSICION_INVALIDA`, el 404 de detalle y los 403/401 de la matriz R
 ## Clases creadas (Javadoc)
 
 Cada nombre enlaza a su ficha de Javadoc de la **última compilación de `develop`** (regla D32); el
-estado exacto de CFG-05 será el del tag `cfg-iter05` en cuanto Ismael fusione el PR #42.
+estado exacto de CFG-05 será el del tag `cfg-iter05` en cuanto Ismael fusione el PR de cierre **#43**.
 
 | Clase | Rol |
 |---|---|
@@ -155,14 +158,16 @@ preparación del entorno; pendiente de que Ismael lo ejecute sobre el sistema en
 
 ## Puertas de CFG-05
 
-- Técnicas: CI en verde sobre el PR #42 (job `construir`, 2m23s), `mvn -B -ntp clean verify` con **637
+- Técnicas: CI en verde sobre el PR #42 (job `construir`, 2m23s; fusionado con esa CI) y sobre el PR de
+  cierre #43, `mvn -B -ntp clean verify` con **637
   tests y 0 saltados** incluyendo los 3 Testcontainers de MySQL (D34), JaCoCo ≥ 80 % en `iso2-citas`,
   Javadoc agregado publicado en GitHub Pages (D32) y métrica de defectos **D37** actualizada en
   `TASADEFECTOS.md` al cierre (Iter5 cierra **sin defectos nuevos**: solo el F2 ya conocido DEF-13).
 - Humanas: **TC de CDU12** (D28) — plantilla con los 172 casos entregada, ejecución pendiente por Ismael.
 - Flujo: issue #40 abierta por Ismael → **diseño antes que código** (los 4 `.puml` en `a7b88e8`, D31) →
   módulo `iso2-citas` + migraciones + ripple solicitudes → RBAC + `CitasApiTest` → parte b del contrato
-  (cliente) → **matriz D33 de 172 casos** (`b912554`) → PR #42 → **fusión de Ismael + tag `cfg-iter05` +
-  cierre de #40 a mano** (D29).
+  (cliente) → **PR #42 fusionado por Ismael (merge `08a7ed8`, 14/11) y #40 cerrada a mano** (D29) →
+  **matriz D33 de 172 casos** (`b912554`, pusheada justo tras el merge) → **PR de cierre #43** con la
+  matriz + `TASADEFECTOS.md` + `STATUS.md` → **fusión de Ismael + tag `cfg-iter05` sobre esa fusión**.
 
 [← Wiki](Home)
