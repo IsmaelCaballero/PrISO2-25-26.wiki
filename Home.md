@@ -7,6 +7,12 @@ PUD + gestión de configuración por iteraciones (21 iteraciones, CFG-00…CFG-2
 
 - [README](https://github.com/IsmaelCaballero/PrISO2-25-26) · [CONTEXT](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/CONTEXT.md) · [PLAN](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PLAN.md) · [STATUS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/STATUS.md) · [DECISIONS (ADRs)](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/DECISIONS.md) · [PROMPTS](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/PROMPTS.md) · [mapa de configuraciones](https://github.com/IsmaelCaballero/PrISO2-25-26/blob/main/docs/mapa-configuraciones.md) · [**Javadoc** publicado](https://ismaelcaballero.github.io/PrISO2-25-26/)
 
+## Requisitos del proyecto
+
+- [**Requisitos (RF01–RF20)**](Requisitos) — listado completo de los 20 requisitos
+  funcionales en texto (Markdown descargable), con actor, prioridad, riesgo y trazabilidad
+  a CDU/iteración/componente, más los requisitos transversales no funcionales.
+
 ## Trabajo por iteración (componentes + diagramas)
 
 Cada página describe qué se construyó en la iteración, módulo a módulo, con los diagramas
