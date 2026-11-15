@@ -1,7 +1,8 @@
 # Iter6 · CFG-06 — CDU19: Integración con sistemas externos (spike de interoperabilidad)
 
 **CDU:** CDU19 (RF19) · **Configuración:** CFG-06 · **Rama:** `feature/iter06-cdu19-integracion`
-(14 commits sobre `cbb1901`, tip `a470584`) · **PR:** [#45](https://github.com/IsmaelCaballero/PrISO2-25-26/pull/45)
+(sus commits van sobre `develop`, `cbb1901`; la lista completa de commits la da el propio PR) ·
+**PR:** [#45](https://github.com/IsmaelCaballero/PrISO2-25-26/pull/45)
 **abierto como borrador** hacia `develop` (`Ref: #44`, **sin `Closes`**: lo fusiona Ismael, D29) ·
 **Issue:** #44, **abierta** · **Tag previsto:** `cfg-iter06` (sobre la fusión del #45) ·
 **Hito:** `v0.2.0-alpha` se materializa publicando `release/R1` → `main` (D30), no en esta rama ·
