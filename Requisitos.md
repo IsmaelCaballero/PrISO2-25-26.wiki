@@ -1,15 +1,27 @@
-# Requisitos del proyecto (RF01–RF20)
+# Requisitos del proyecto (RF01–RF21)
 
-Listado completo de los **20 requisitos funcionales** del enunciado del proyecto
-(Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica del SESCAM), en formato
-texto descargable. El enunciado establece el mapeo **1 requisito funcional = 1 caso de uso
-(CDU)** y **1 CDU = 1 iteración** del proceso PUD (supuestos S1 y S2 de la planificación).
+Listado de los **requisitos funcionales** del proyecto (Sistema Integral de Gestión de
+Radiodiagnóstico e Imagen Médica del SESCAM) en formato texto descargable.
 
-> Fuente: catálogo de la §2 de `docs/planificacion-PUD.md` en el repositorio, con el alcance
-> de implementación de cada CDU tomado de `PLAN.md` §4 (desglose servidor/cliente).
+**Enunciado original (fuente de verdad):**
+[📄 enunciadoPracticaESPv1.15.3.pdf](https://raw.githubusercontent.com/wiki/IsmaelCaballero/PrISO2-25-26/enunciadoPracticaESPv1.15.3.pdf)
+— *Enunciado Proyecto Curso 2026/2027 v1.15, 11 páginas*, también descargable desde la
+sección «Pages» de esta wiki (el PDF se versiona en la raíz de la wiki).
+
+El enunciado enumera **21 funcionalidades** por tipo de usuario (5 pacientes + 6 médicos +
+5 administración + 5 administradores). El equipo planificó con la sugerencia del enunciado
+de mapeo **1 requisito funcional = 1 caso de uso (CDU)** y **1 CDU = 1 iteración** PUD
+(supuestos S1 y S2 de la planificación), lo que dio un catálogo de **20 CDU** (RF01–RF09
+numeran como estaba; el punto adicional de los médicos se lista aparte como RF21 y se
+analiza en la §7 *Cotejo con el enunciado*).
+
+> RF01–RF20: catálogo de la §2 de `docs/planificacion-PUD.md`, con el alcance de
+> implementación de cada CDU tomado de `PLAN.md` §4 (desglose servidor/cliente).
 
 **Actores del sistema:** Paciente, Médico, Administrativo, Administrador del sistema.
 Todos los usuarios autenticados tienen **un único rol** (supuesto de simplificación D10).
+Los médicos disponen además de las funcionalidades de paciente que les apliquen (§2 del
+enunciado).
 
 ---
 
@@ -69,9 +81,9 @@ huecos disponibles para sus pacientes.
 - **Prioridad negocio:** Alta · **Riesgo/Complejidad:** Media
 - **Realización:** iteración 12 (`iso2-solicitudes` 1.3.0 + `iso2-agendas` 1.2.0; tracking + huecos).
 
-### RF09 — Consultar informes e imágenes (CDU09)
-El médico consulta los informes radiológicos y las imágenes asociadas, con visor de imágenes
-DICOM integrado.
+### RF09 — Creación y consulta de informes e imágenes de sus pacientes (CDU09)
+El médico crea y consulta los informes radiológicos y las imágenes de sus pacientes, con
+visor de imágenes DICOM integrado.
 - **Prioridad negocio:** Alta · **Riesgo/Complejidad:** **Alta** (PACS/DICOM)
 - **Realización:** iteración 16 (`iso2-informes` 1.1.0 + `iso2-integracion` 1.3.0 DICOM store; visor en cliente).
 
@@ -80,6 +92,16 @@ El médico consulta estadísticas básicas de su actividad: volúmenes de solici
 de espera de sus pacientes, tasas de realización.
 - **Prioridad negocio:** Baja · **Riesgo/Complejidad:** Baja
 - **Realización:** iteración 17 (`iso2-reporting` 1.1.0; dashboard de esperas).
+
+### RF21\* — Registro de realización de la prueba e incidencias (sin CDU propio)
+El médico registra que la prueba se ha realizado y anota las incidencias ocurridas en su
+ejecución. Es el punto **6.º** del apartado de médicos del enunciado; no se asignó a un CDU
+propio en la planificación original (ver §7).
+- **Cobertura en el plan:** la *realización* de la prueba sí está cubierta de forma
+  transversal en CDU12 (UC12.6, `POST /api/citas/{id}/realizar`: la cita pasa a estado
+  `realizada` y libera el hueco; la solicitud evoluciona `REALIZADA → INFORMADA`). El
+  *registro de incidencias por el médico* queda pendiente: se absorberá como extensión de
+  CDU04 (incidencias, iter 18) o de CDU09 (informes, iter 16).
 
 ---
 
@@ -156,12 +178,22 @@ dirección facultativa y de sistemas.
 
 ## 5. Requisitos transversales (no funcionales) del proyecto
 
-Exigencias que afectan a todos los CDU, derivadas del enunciado y de los planes del proyecto
-(`CONTEXT.md`, `PLAN.md`, `SOFTWAREQUALITY.md` — modelo ISO/IEC 25010):
+Exigencias que afectan a todos los CDU, derivadas del enunciado (sección de contexto y
+apartado *Catálogo de tipos de prueba*) y de los planes del proyecto (`CONTEXT.md`,
+`PLAN.md`, `SOFTWAREQUALITY.md` — modelo ISO/IEC 25010):
 
-- **Dos aplicaciones:** una servidora (Spring Boot, API REST/JSON, persistencia) y una
-  cliente (JavaFX) cuya interfaz varía según el rol autenticado. Toda funcionalidad vive
-  primero en el servidor.
+- **Integración fácil y progresiva:** con SSO corporativo, HCE, gestión de pacientes y
+  admisión, y plataforma RIS/PACS mediante estándares sanitarios (DICOM, HL7, FHIR).
+- **Arquitectura cliente-servidor multi-cliente:** el enunciado contempla distintas
+  aplicaciones cliente para escritorio (Windows, Linux, Mac), móviles (Android, iOS,
+  iPadOS) y acceso web, con visores compatibles con DICOM. El equipo simplificó en v1 a
+  **una** aplicación servidora (Spring Boot, API REST/JSON) y **una** aplicación cliente
+  JavaFX con interfaz por rol (decisión D10): la API REST deja abierta la puerta a clientes
+  web/móviles futuros. Toda funcionalidad vive primero en el servidor.
+- **Catálogo de tipos de prueba** con atributos mínimos: modalidad, equipo/sala requeridos,
+  duración estimada, preparación previa, uso de contraste y consentimiento informado,
+  requisitos de seguridad, prioridad y posibilidad de seguimiento periódico (sostenido por
+  CDU16 y consumido por el resto de CDU).
 - **Seguridad y RGPD:** toda persistencia y consulta de datos clínicos pasa por el control
   de acceso de `iso2-seguridad`; los mensajes de notificación no llevan datos clínicos
   (minimización); la actividad queda auditada (no repudio).
@@ -200,7 +232,39 @@ Exigencias que afectan a todos los CDU, derivadas del enunciado y de los planes 
 | RF18 | CDU18 Auditoría de accesos | Administrador | Alta | 15 | `iso2-seguridad` 1.2.0 |
 | RF19 | CDU19 Integraciones (SSO, HCE, RIS/PACS) | Administrador | Alta | 6 | `iso2-integracion` 1.1.0 |
 | RF20 | CDU20 Estadísticas globales | Administrador | Baja | 20 | `iso2-reporting` 1.3.0 |
+| RF21\* | — (sin CDU propio: cubre en CDU12 UC12.6 y queda pendiente en CDU04/CDU09) | Médico | — | — | — |
 
 > Nota: las iteraciones 7 y 9 invirtieron su orden original (decisión D23) para que el
 > componente `iso2-citas` evolucione de mayor a menor riesgo (1.2.0 = CDU14 antes de
 > 1.3.0 = CDU01).
+
+---
+
+## 7. Cotejo con el enunciado original (v1.15.3)
+
+Comparado functionality a functionality con el PDF del enunciado enlazado arriba:
+
+| Apartado del enunciado | Viñetas | Catalogadas como CDU |
+|---|---|---|
+| 1. Pacientes | 5 | 5 (RF01–RF05) ✔ |
+| 2. Médicos | **6** | 5 (RF06–RF10) + **1 sin CDU** (RF21\*) |
+| 3. Personal Administrativo / Admisión | 5 | 5 (RF11–RF15) ✔ |
+| 4. Administradores del Sistema | 5 | 5 (RF16–RF20) ✔ |
+
+Observaciones del cotejo:
+
+1. **Falta una viñeta por planificar**: *«Registro de realización de la prueba e
+   incidencias»* (médicos). La **realización** está cubierta en la práctica por CDU12
+   (UC12.6 `POST /api/citas/{id}/realizar`, estados `realizada` en cita y `REALIZADA →
+   INFORMADA` en solicitud); el **registro de incidencias por el médico** no tiene CDU
+   asignado y se recogerá como extensión de CDU04 (iter 18) o CDU09 (iter 16).
+2. El enunciado dice *«Creación y consulta de informes e imágenes»* → CDU09 debe incluir
+   la **creación** de informes, no solo la consulta (título RF09 corregido arriba).
+3. El enunciado dice *«Gestión y consulta del estado de sus solicitudes y de las agendas
+   de realización disponibles»* → CDU08 cubre ambas partes (iter 12, tracking + huecos) ✔.
+4. El enunciado pide *«agendas de los médicos para cada día»*; el equipo amplió a médicos,
+   técnicos y salas (supuesto registrado, coherente con el catálogo con «equipo/sala»).
+5. El enunciado marca que estas funcionalidades son **requisitos mínimos** y admite
+   requisitos adicionales que proponga el equipo; la simplificación D10 (una única app
+   cliente JavaFX frente a los múltiples clientes visados) queda documentada como
+   supuesto con su justificación.

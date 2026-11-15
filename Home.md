@@ -9,9 +9,10 @@ PUD + gestión de configuración por iteraciones (21 iteraciones, CFG-00…CFG-2
 
 ## Requisitos del proyecto
 
-- [**Requisitos (RF01–RF20)**](Requisitos) — listado completo de los 20 requisitos
+- [**Requisitos (RF01–RF21)**](Requisitos) — listado completo de los requisitos
   funcionales en texto (Markdown descargable), con actor, prioridad, riesgo y trazabilidad
   a CDU/iteración/componente, más los requisitos transversales no funcionales.
+- [📄 **Enunciado original** (PDF, v1.15.3)](https://raw.githubusercontent.com/wiki/IsmaelCaballero/PrISO2-25-26/enunciadoPracticaESPv1.15.3.pdf) — versionado en la wiki, descargable directamente.
 
 ## Trabajo por iteración (componentes + diagramas)
 
